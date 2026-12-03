@@ -1,0 +1,11 @@
+NAME="ShlyapaOS"
+PRETTY_NAME="ShlyapaOS Linux"
+ID=shlyapaos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://github.com/ShlyapaDev/shlyapaos"
+DOCUMENTATION_URL="https://github.com/ShlyapaDev/shlyapaos"
+SUPPORT_URL="https://github.com/ShlyapaDev/shlyapaos/issues"
+BUG_REPORT_URL="https://github.com/ShlyapaDev/shlyapaos/issues"
+LOGO=shlyapaos
