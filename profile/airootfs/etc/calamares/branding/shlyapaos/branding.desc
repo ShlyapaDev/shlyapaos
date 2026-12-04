@@ -25,13 +25,13 @@ images:
     productLogo:         "logo.png"
     productIcon:         "icon.png"
     productWelcome:      "welcome.png"
-    productWallpaper:     "wallpaper.png"
+    productWallpaper     "wallpaper.png"
 
 slideshow:               "show.qml"
 slideshowAPI:            2
 
 style:
-    sidebarBackground:    "#1e2127"
-    sidebarText:          "#ffffff"
-    sidebarTextSelect:    "#1e2127"
-    sidebarTextHighlight: "#e5b567"
+    sidebarBackground:    "#ff00ea"
+    sidebarText:          "#ffee00"
+    sidebarTextSelect:    "#ff00f2"
+    sidebarTextHighlight: "#504800"

@@ -26,4 +26,20 @@ Presentation {
             fillMode: Image.PreserveAspectFit
         }
     }
+    
+    Slide {
+        Image {
+            source: "slide3.png"
+            anchors.fill: parent
+            fillMode: Image.PreserveAspectFit
+        }
+    }
+
+    Slide {
+        Image {
+            source: "slide4.png"
+            anchors.fill: parent
+            fillMode: Image.PreserveAspectFit
+        }
+    }
 }
