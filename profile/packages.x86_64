@@ -116,7 +116,6 @@ usb_modeswitch
 usbmuxd
 usbutils
 vim
-virtualbox-guest-utils-nox
 virtualbox-guest-utils
 vpnc
 wireless-regdb
@@ -162,3 +161,5 @@ ttf-font-awesome
 networkmanager
 papirus-icon-theme
 calamares
+iptables
+pipewire-jack
