@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+POEM=/usr/share/shlyapaos/borodino.txt
+
+if grep -q 'shlyapa.skip' /proc/cmdline; then
+  exec sudo -E calamares
+fi
+
+check() {
+  python3 -c '
+import re, sys
+def norm(s):
+    return re.sub(r"[\W_]+", "", s.lower().replace("ё", "е"))
+want = norm(open(sys.argv[1], encoding="utf-8").read())
+got = norm(sys.stdin.read())
+sys.exit(0 if want == got else 1)
+' "$POEM"
+}
+
+zenity --info --width=500 --title="ShlyapaOS" \
+  --text="Чтобы установить ShlyapaOS, нужно написать по памяти стихотворение Лермонтова «Бородино» целиком.\n\nШляпу надо заслужить."
+
+while true; do
+  TEXT=$(zenity --text-info --editable --width=800 --height=700 \
+    --title="Введи «Бородино» полностью" \
+    --ok-label="Проверить" --cancel-label="Отмена") || exit 1
+  if printf '%s' "$TEXT" | check; then
+    break
+  fi
+  zenity --error --width=400 --title="ShlyapaOS" \
+    --text="Не совпало. Где-то ошибка или забыто слово. Попробуй ещё раз."
+done
+
+exec sudo -E calamares

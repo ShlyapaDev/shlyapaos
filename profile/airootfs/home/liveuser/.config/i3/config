@@ -8,4 +8,4 @@ bindsym $mod+Shift+q kill
 bindsym $mod+Shift+e exec i3-msg exit
 
 exec --no-startup-id nm-applet
-exec --no-startup-id sudo -E calamares
+exec --no-startup-id /usr/local/bin/shlyapa-gate
