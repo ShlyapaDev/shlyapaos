@@ -1,0 +1,11 @@
+set $mod Mod4
+font pango:monospace 10
+floating_modifier $mod
+
+bindsym $mod+Return exec kitty
+bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+e exec i3-msg exit
+
+exec --no-startup-id nm-applet
+exec --no-startup-id sudo -E calamares
