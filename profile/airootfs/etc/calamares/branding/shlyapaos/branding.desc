@@ -1,0 +1,36 @@
+---
+componentName: shlyapaos
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+
+strings:
+    productName:         ShlyapaOS
+    shortProductName:    ShlyapaOS
+    version:             rolling
+    shortVersion:        rolling
+    versionedName:       ShlyapaOS
+    shortVersionedName:  ShlyapaOS
+    bootloaderEntryName: ShlyapaOS
+    productUrl:          https://github.com/ShlyapaDev/shlyapaos
+    supportUrl:          https://github.com/ShlyapaDev/shlyapaos/issues
+    knownIssuesUrl:      https://github.com/ShlyapaDev/shlyapaos/issues
+    releaseNotesUrl:     https://github.com/ShlyapaDev/shlyapaos
+    donateUrl:           https://github.com/ShlyapaDev/shlyapaos
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+    sidebarBackground:    "#1e2127"
+    sidebarText:          "#ffffff"
+    sidebarTextSelect:    "#1e2127"
+    sidebarTextHighlight: "#e5b567"
