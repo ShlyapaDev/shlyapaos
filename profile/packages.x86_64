@@ -117,6 +117,7 @@ usbmuxd
 usbutils
 vim
 virtualbox-guest-utils-nox
+virtualbox-guest-utils
 vpnc
 wireless-regdb
 wireless_tools
@@ -160,3 +161,4 @@ noto-fonts-emoji
 ttf-font-awesome
 networkmanager
 papirus-icon-theme
+calamares
