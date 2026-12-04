@@ -1,0 +1,75 @@
+
+* {
+    bg: #A34BA3;
+    panel: #713477;
+    dark: #421D49;
+    yellow: #FFFF00;
+    yellow-dim: #D8D800;
+
+    background-color: @bg;
+    text-color: @yellow;
+
+    font: "Terminus 12";
+}
+
+window {
+    width: 560px;
+    border: 2px;
+    border-color: @yellow;
+    background-color: @panel;
+    padding: 10px;
+}
+
+mainbox {
+    background-color: @panel;
+    spacing: 8px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @dark;
+    border: 1px;
+    border-color: @yellow;
+    padding: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @yellow;
+    padding: 0px 10px 0px 0px;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @yellow;
+    placeholder: "SELECT COMMAND...";
+    placeholder-color: @yellow-dim;
+}
+
+listview {
+    background-color: @panel;
+    columns: 1;
+    lines: 8;
+    spacing: 3px;
+    fixed-height: true;
+}
+
+element {
+    background-color: @panel;
+    text-color: @yellow;
+    padding: 9px;
+    border: 1px;
+    border-color: @panel;
+}
+
+element selected {
+    background-color: @yellow;
+    text-color: @dark;
+    border-color: @yellow;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}

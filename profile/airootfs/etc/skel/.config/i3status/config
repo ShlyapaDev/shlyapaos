@@ -1,0 +1,32 @@
+
+general {
+    colors = true
+    color_good = "#FFFF00"
+    color_degraded = "#FFFF00"
+    color_bad = "#FF5555"
+
+    interval = 3
+    separator = " | "
+    separator_block_width = 10
+}
+
+order += "disk /"
+order += "load"
+order += "memory"
+order += "tztime local"
+
+disk "/" {
+    format = "DISK %avail"
+}
+
+load {
+    format = "CPU %1min"
+}
+
+memory {
+    format = "RAM %used"
+}
+
+tztime local {
+    format = "%Y-%m-%d %H:%M:%S"
+}
