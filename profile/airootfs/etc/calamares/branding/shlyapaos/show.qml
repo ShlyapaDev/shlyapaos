@@ -4,11 +4,26 @@ import calamares.slideshow 1.0
 Presentation {
     id: presentation
 
+    Timer {
+        interval: 6000
+        running: presentation.activatedInCalamares
+        repeat: true
+        onTriggered: presentation.goToNextSlide()
+    }
+
     Slide {
         Image {
-            source: "background.png"
+            source: "slide1.png"
             anchors.fill: parent
-            fillMode: Image.PreserveAspectCrop
+            fillMode: Image.PreserveAspectFit
+        }
+    }
+
+    Slide {
+        Image {
+            source: "slide2.png"
+            anchors.fill: parent
+            fillMode: Image.PreserveAspectFit
         }
     }
 }
