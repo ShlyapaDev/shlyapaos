@@ -1,5 +1,6 @@
 \# ShlyapaOS
 
+!ShlyapaOS Installer(<ShlyapaOS Installer.webp>)
 
 
 ShlyapaOS is not for everyone. It was never meant to be.
