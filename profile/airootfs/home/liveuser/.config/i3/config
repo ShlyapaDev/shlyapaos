@@ -143,10 +143,10 @@ mode "$resize_mode" {
 
     bindsym Escape mode "default"
     bindsym Return mode "default"
-    bindsym $mod+r mode "default"
+    bindsym $mod+Ctrl+r mode "default"
 }
 
-bindsym $mod+r mode "$resize_mode"
+bindsym $mod+Ctrl+r mode "$resize_mode"
 
 # -------------------- SYSTEM CONTROLS -----------------------
 
