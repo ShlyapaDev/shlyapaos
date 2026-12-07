@@ -1,4 +1,3 @@
-
 # ============================================================
 #                    SHLYAPAOS 2.0
 #                  RETRO YELLOW EDITION
@@ -20,7 +19,10 @@ set $white        #FFF5FF
 set $mod Mod4
 floating_modifier $mod
 
-font pango:Terminus 10
+# Шрифт. Растровый Terminus в pango не работает (pango 1.44+), поэтому JetBrains Mono.
+# Хочешь Terminus: поставь terminus-font-ttf и проверь имя командой fc-list | grep -i terminus
+set $font pango:JetBrains Mono 10
+font $font
 
 focus_follows_mouse no
 mouse_warping none
@@ -35,10 +37,10 @@ popup_during_fullscreen smart
 
 # -------------------- STARTUP -------------------------------
 
-# Wallpaper
-exec_always --no-startup-id feh --no-fehbg --bg-fill /usr/share/backgrounds/shlyapaos/background.png
+# Фон: сначала заливка цветом, потом картинка (если файл есть)
+exec_always --no-startup-id sh -c 'xsetroot -solid "#A34BA3"; [ -f /usr/share/backgrounds/shlyapaos/background.png ] && feh --no-fehbg --bg-fill /usr/share/backgrounds/shlyapaos/background.png'
 
-# Network tray
+# Значок сети в трее
 exec --no-startup-id nm-applet
 
 # -------------------- APPLICATION LAUNCHER ------------------
@@ -48,6 +50,9 @@ bindsym $mod+d exec --no-startup-id rofi -show drun
 bindsym $mod+e exec --no-startup-id thunar
 bindsym $mod+Shift+Return exec --no-startup-id kitty --title ShlyapaOS-Terminal
 
+# SHLYAPAOS CONTROL CENTER
+bindsym $mod+Escape exec --no-startup-id shlyapa-menu
+
 # -------------------- WINDOW MANAGEMENT ---------------------
 
 bindsym $mod+Shift+q kill
@@ -55,9 +60,8 @@ bindsym $mod+f fullscreen toggle
 bindsym $mod+Shift+space floating toggle
 bindsym $mod+space focus mode_toggle
 
-# Move floating window with mouse
-bindsym $mod+button1 move
-bindsym $mod+button3 resize
+# Перетаскивание плавающих окон: $mod + левая кнопка (двигать), $mod + правая (размер).
+# Это уже делает floating_modifier выше, отдельные bindsym не нужны.
 
 # Focus parent / child
 bindsym $mod+a focus parent
@@ -149,7 +153,7 @@ bindsym $mod+r mode "$resize_mode"
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
 
-bindsym $mod+Shift+e exec --no-startup-id i3-nagbar -t warning -m "Exit ShlyapaOS session?" -B "EXIT" "i3-msg exit"
+bindsym $mod+Shift+e exec --no-startup-id i3-nagbar -t warning -m "Выйти из сессии ShlyapaOS?" -B "ВЫЙТИ" "i3-msg exit"
 
 # -------------------- WINDOW DECORATIONS --------------------
 
@@ -182,27 +186,20 @@ gaps outer 6
 smart_gaps on
 smart_borders on
 
-# SHLYAPAOS CONTROL CENTER
-bindsym $mod+Escape exec --no-startup-id shlyapa-menu
 # -------------------- I3 BAR --------------------------------
 
 bar {
     position bottom
     mode dock
-    hidden_state hide
-
-    font pango:Terminus 10
+    font $font
 
     workspace_buttons yes
     strip_workspace_numbers no
     workspace_min_width 72
 
     binding_mode_indicator yes
-    verbose yes
 
     separator_symbol " | "
-
-    tray_output primary
     tray_padding 5
 
     status_command i3status

@@ -1,3 +1,9 @@
+configuration {
+    modi: "drun,run,window";
+    display-drun: "ПРОГРАММЫ";
+    display-run: "КОМАНДЫ";
+    display-window: "ОКНА";
+}
 
 * {
     bg: #A34BA3;
@@ -9,7 +15,7 @@
     background-color: @bg;
     text-color: @yellow;
 
-    font: "Terminus 12";
+    font: "JetBrains Mono 12";
 }
 
 window {
@@ -43,7 +49,7 @@ prompt {
 entry {
     background-color: transparent;
     text-color: @yellow;
-    placeholder: "SELECT COMMAND...";
+    placeholder: "ВЫБЕРИ КОМАНДУ...";
     placeholder-color: @yellow-dim;
 }
 
@@ -56,14 +62,17 @@ listview {
 }
 
 element {
-    background-color: @panel;
-    text-color: @yellow;
     padding: 9px;
     border: 1px;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: @panel;
+    text-color: @yellow;
     border-color: @panel;
 }
 
-element selected {
+element selected.normal {
     background-color: @yellow;
     text-color: @dark;
     border-color: @yellow;
@@ -72,4 +81,16 @@ element selected {
 element-text {
     background-color: transparent;
     text-color: inherit;
+}
+
+error-message {
+    background-color: @panel;
+    border: 2px;
+    border-color: @yellow;
+    padding: 12px;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @yellow;
 }

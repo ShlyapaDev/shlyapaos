@@ -26,4 +26,5 @@ file_permissions=(
   ["/etc/sudoers.d"]="0:0:750"
   ["/etc/sudoers.d/liveuser"]="0:0:440"
   ["/usr/local/bin/shlyapa-gate"]="0:0:755"
+  ["/usr/local/bin/shlyapa-menu"]="0:0:755"
   )

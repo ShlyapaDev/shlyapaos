@@ -1,146 +1,111 @@
-
 #!/usr/bin/env bash
 
 # ============================================
 #          SHLYAPAOS CONTROL CENTER
 #                  HAT ON.
 # ============================================
+# Тема rofi берётся из ~/.config/rofi/config.rasi сама, отдельно её передавать не нужно.
 
-THEME="$HOME/.config/rofi/config.rasi"
-
-rofi_menu() {
-    rofi -dmenu -i \
-        -p "SHLYAPAOS" \
-        -theme "$THEME"
+# menu "Заголовок" "пункт 0" "пункт 1" ...  -> печатает номер выбранного пункта (с нуля).
+# Если нажали Esc, ничего не печатает и возвращает код 1.
+menu() {
+    local prompt="$1"
+    shift
+    printf '%s\n' "$@" | rofi -dmenu -i -format i -p "$prompt"
 }
 
-confirm_action() {
+# confirm "Вопрос"  -> код 0, только если выбрали ДА
+confirm() {
     local answer
-
-    answer=$(printf '%s\n' "CANCEL" "CONFIRM" |
-        rofi -dmenu -i -p "CONFIRM ACTION" \
-        -theme "$THEME")
-
-    [[ "$answer" == "CONFIRM" ]]
+    answer=$(menu "$1" "НЕТ" "ДА") || return 1
+    [[ "$answer" == "1" ]]
 }
 
-applications_menu() {
-    local choice
+# message "Текст"  -> окно с сообщением (не требует демона уведомлений)
+message() {
+    rofi -e "$1"
+}
 
-    choice=$(printf '%s\n' \
-        "APPLICATION LAUNCHER" \
-        "TERMINAL" \
-        "FILE MANAGER" \
-        "TEXT EDITOR" \
-        "BACK" |
-        rofi_menu)
+# launch команда...  -> запустить программу отдельно от меню и закрыть меню
+launch() {
+    setsid -f "$@" >/dev/null 2>&1
+    exit 0
+}
 
-    case "$choice" in
-        "APPLICATION LAUNCHER")
-            rofi -show drun
-            ;;
-        "TERMINAL")
-            kitty
-            ;;
-        "FILE MANAGER")
-            thunar
-            ;;
-        "TEXT EDITOR")
-            kitty -e nano
-            ;;
+apps_menu() {
+    local c
+    c=$(menu "ПРИЛОЖЕНИЯ" \
+        "ВСЕ ПРИЛОЖЕНИЯ" \
+        "ТЕРМИНАЛ" \
+        "ФАЙЛЫ" \
+        "РЕДАКТОР" \
+        "НАЗАД") || return 0
+
+    case "$c" in
+        0) launch rofi -show drun ;;
+        1) launch kitty ;;
+        2) launch thunar ;;
+        3) launch kitty -e nano ;;
+        *) return 0 ;;
     esac
 }
 
 network_menu() {
-    if command -v nm-connection-editor >/dev/null 2>&1; then
-        nm-connection-editor
-    elif command -v nmtui >/dev/null 2>&1; then
-        kitty -e nmtui
+    if command -v nmtui >/dev/null 2>&1; then
+        launch kitty --title "Сеть" -e nmtui
     else
-        notify-send "ShlyapaOS" "Network tools not installed"
+        message "NetworkManager не установлен"
+    fi
+}
+
+info_screen() {
+    if command -v fastfetch >/dev/null 2>&1; then
+        launch kitty --hold -e fastfetch
+    else
+        launch kitty --hold -e bash -c 'uname -a; echo; cat /etc/os-release'
     fi
 }
 
 power_menu() {
-    local choice
+    local c
+    c=$(menu "ПИТАНИЕ" \
+        "СПЯЩИЙ РЕЖИМ" \
+        "ПЕРЕЗАГРУЗКА" \
+        "ВЫКЛЮЧЕНИЕ" \
+        "ВЫХОД ИЗ СЕССИИ" \
+        "НАЗАД") || return 0
 
-    choice=$(printf '%s\n' \
-        "BACK" \
-        "LOCK SCREEN" \
-        "SUSPEND" \
-        "RESTART" \
-        "SHUTDOWN" \
-        "LOG OUT" |
-        rofi_menu)
-
-    case "$choice" in
-        "LOCK SCREEN")
-            i3lock -c A34BA3
-            ;;
-        "SUSPEND")
-            if confirm_action; then
-                systemctl suspend
-            fi
-            ;;
-        "RESTART")
-            if confirm_action; then
-                systemctl reboot
-            fi
-            ;;
-        "SHUTDOWN")
-            if confirm_action; then
-                systemctl poweroff
-            fi
-            ;;
-        "LOG OUT")
-            if confirm_action; then
-                i3-msg exit
-            fi
-            ;;
+    case "$c" in
+        0) confirm "СПЯЩИЙ РЕЖИМ?"   && systemctl suspend  && exit 0 ;;
+        1) confirm "ПЕРЕЗАГРУЗКА?"   && systemctl reboot   && exit 0 ;;
+        2) confirm "ВЫКЛЮЧЕНИЕ?"     && systemctl poweroff && exit 0 ;;
+        3) confirm "ВЫЙТИ ИЗ СЕССИИ?" && i3-msg exit       && exit 0 ;;
+        *) return 0 ;;
     esac
 }
 
 main_menu() {
-    local choice
+    local c
+    while true; do
+        c=$(menu "SHLYAPAOS" \
+            "01  ПРИЛОЖЕНИЯ" \
+            "02  ТЕРМИНАЛ" \
+            "03  ФАЙЛОВЫЙ МЕНЕДЖЕР" \
+            "04  НАСТРОЙКИ СЕТИ" \
+            "05  ИНФОРМАЦИЯ О СИСТЕМЕ" \
+            "06  ЗАБЛОКИРОВАТЬ ЭКРАН" \
+            "07  ПИТАНИЕ") || exit 0
 
-    choice=$(printf '%s\n' \
-        "01  ПРИЛОЖЕНИЯ" \
-        "02  ТЕРМИНАЛ" \
-        "03  ФАЙЛОВЫЙ МЕНЕДЖЕР" \
-        "04  НАСТРОЙКИ СЕТИ" \
-        "05  ИНФОРМАЦИЯ О СИСТЕМЕ" \
-        "06  ЗАБЛОКИРОВАТЬ ЭКРАН" \
-        "07  ПИТАНИЕ" \
-        "08  ВЫХОД ИЗ МЕНЮ" |
-        rofi_menu)
-
-    case "$choice" in
-        "01  ПРИЛОЖЕНИЯ")
-            applications_menu
-            ;;
-        "02  ТЕРМИНАЛ")
-            kitty
-            ;;
-        "03  ФАЙЛОВЫЙ МЕНЕДЖЕР")
-            thunar
-            ;;
-        "04  НАСТРОЙКИ СЕТИ")
-            network_menu
-            ;;
-        "05  ИНФОРМАЦИЯ О СИСТЕМЕ")
-            kitty -e bash -c \
-                'echo "ИНФОРМАЦИЯ О SHLYAPAOS"; uname -a; cat /etc/os-release; read -r -p "Нажмите Enter..."'
-            ;;
-        "06  ЗАБЛОКИРОВАТЬ ЭКРАН")
-            i3lock -c A34BA3
-            ;;
-        "07  ПИТАНИЕ")
-            power_menu
-            ;;
-        "08  ВЫХОД ИЗ МЕНЮ")
-            exit 0
-            ;;
-    esac
+        case "$c" in
+            0) apps_menu ;;
+            1) launch kitty ;;
+            2) launch thunar ;;
+            3) network_menu ;;
+            4) info_screen ;;
+            5) launch i3lock -c A34BA3 ;;
+            6) power_menu ;;
+        esac
+    done
 }
 
 main_menu

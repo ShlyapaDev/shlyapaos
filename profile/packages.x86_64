@@ -166,3 +166,5 @@ pipewire-jack
 kcrash
 zenity
 libnotify
+ttf-jetbrains-mono
+xorg-xsetroot

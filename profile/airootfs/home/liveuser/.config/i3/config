@@ -1,11 +1,228 @@
+# ============================================================
+#                    SHLYAPAOS 2.0
+#                  RETRO YELLOW EDITION
+#                       HAT ON.
+# ============================================================
+
+# -------------------- COLOR PALETTE -------------------------
+
+set $purple       #A34BA3
+set $purple_dark  #713477
+set $purple_deep  #421D49
+set $yellow       #FFFF00
+set $yellow_dim   #D8D800
+set $black        #160B19
+set $white        #FFF5FF
+
+# -------------------- CORE SETTINGS -------------------------
+
 set $mod Mod4
-font pango:monospace 10
 floating_modifier $mod
 
-bindsym $mod+Return exec kitty
-bindsym $mod+d exec --no-startup-id rofi -show drun
-bindsym $mod+Shift+q kill
-bindsym $mod+Shift+e exec i3-msg exit
+# Шрифт. Растровый Terminus в pango не работает (pango 1.44+), поэтому JetBrains Mono.
+# Хочешь Terminus: поставь terminus-font-ttf и проверь имя командой fc-list | grep -i terminus
+set $font pango:JetBrains Mono 10
+font $font
 
+focus_follows_mouse no
+mouse_warping none
+workspace_auto_back_and_forth yes
+focus_on_window_activation smart
+
+default_orientation auto
+workspace_layout default
+
+hide_edge_borders smart
+popup_during_fullscreen smart
+
+# -------------------- STARTUP -------------------------------
+
+# Фон: сначала заливка цветом, потом картинка (если файл есть)
+exec_always --no-startup-id sh -c 'xsetroot -solid "#A34BA3"; [ -f /usr/share/backgrounds/shlyapaos/background.png ] && feh --no-fehbg --bg-fill /usr/share/backgrounds/shlyapaos/background.png'
+
+# Значок сети в трее
 exec --no-startup-id nm-applet
+
+# -------------------- APPLICATION LAUNCHER ------------------
+
+bindsym $mod+Return exec --no-startup-id kitty
+bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+e exec --no-startup-id thunar
+bindsym $mod+Shift+Return exec --no-startup-id kitty --title ShlyapaOS-Terminal
+
+# SHLYAPAOS CONTROL CENTER
+bindsym $mod+Escape exec --no-startup-id shlyapa-menu
+
+# -------------------- WINDOW MANAGEMENT ---------------------
+
+bindsym $mod+Shift+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Перетаскивание плавающих окон: $mod + левая кнопка (двигать), $mod + правая (размер).
+# Это уже делает floating_modifier выше, отдельные bindsym не нужны.
+
+# Focus parent / child
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+
+# -------------------- FOCUS CONTROL --------------------------
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# -------------------- MOVE WINDOWS --------------------------
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# -------------------- WINDOW LAYOUT -------------------------
+
+bindsym $mod+v split v
+bindsym $mod+b split h
+
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+g layout toggle split
+
+# -------------------- WORKSPACES ----------------------------
+
+set $ws1 "1:TERM"
+set $ws2 "2:WEB"
+set $ws3 "3:CODE"
+set $ws4 "4:FILES"
+set $ws5 "5:MEDIA"
+set $ws6 "6:SYSTEM"
+set $ws7 "7:EXTRA"
+
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+
+# -------------------- SCRATCHPAD ----------------------------
+
+bindsym $mod+minus move scratchpad
+bindsym $mod+plus scratchpad show
+
+# -------------------- RESIZE MODE ---------------------------
+
+set $resize_mode "RESIZE MODE"
+
+mode "$resize_mode" {
+    bindsym h resize shrink width 10 px
+    bindsym j resize grow height 10 px
+    bindsym k resize shrink height 10 px
+    bindsym l resize grow width 10 px
+
+    bindsym Left resize shrink width 10 px
+    bindsym Down resize grow height 10 px
+    bindsym Up resize shrink height 10 px
+    bindsym Right resize grow width 10 px
+
+    bindsym Escape mode "default"
+    bindsym Return mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "$resize_mode"
+
+# -------------------- SYSTEM CONTROLS -----------------------
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+bindsym $mod+Shift+e exec --no-startup-id i3-nagbar -t warning -m "Выйти из сессии ShlyapaOS?" -B "ВЫЙТИ" "i3-msg exit"
+
+# -------------------- WINDOW DECORATIONS --------------------
+
+default_border normal 2
+default_floating_border normal 2
+title_align center
+
+# Focused
+client.focused          $yellow $purple $yellow $yellow $yellow
+
+# Unfocused
+client.unfocused        $purple_dark $purple_deep $yellow_dim $purple_dark $purple_dark
+
+# Focused inactive
+client.focused_inactive $purple_dark $purple $yellow_dim $purple_dark $purple_dark
+
+# Urgent
+client.urgent           $yellow $yellow $black $yellow $yellow
+
+# Placeholder
+client.placeholder      $purple_dark $purple_deep $yellow $purple_dark $purple_dark
+
+client.background       $purple
+
+# -------------------- GAPS ----------------------------------
+
+gaps inner 4
+gaps outer 6
+
+smart_gaps on
+smart_borders on
+
+# -------------------- I3 BAR --------------------------------
+
+bar {
+    position bottom
+    mode dock
+    font $font
+
+    workspace_buttons yes
+    strip_workspace_numbers no
+    workspace_min_width 72
+
+    binding_mode_indicator yes
+
+    separator_symbol " | "
+    tray_padding 5
+
+    status_command i3status
+
+    colors {
+        background          $purple_deep
+        statusline          $yellow
+        separator           $yellow_dim
+
+        focused_workspace   $yellow $yellow $purple_deep
+        active_workspace    $purple_dark $purple_dark $yellow
+        inactive_workspace  $purple_deep $purple_deep $yellow_dim
+        urgent_workspace    $yellow $yellow $black
+        binding_mode        $yellow $yellow $black
+    }
+}
+
+# ============================================================
+#                    END OF SHLYAPAOS
+# ============================================================
+
+# -------------------- LIVE-СЕССИЯ ---------------------------
+# Только для live-образа: сначала «Бородино», потом установщик.
 exec --no-startup-id /usr/local/bin/shlyapa-gate
+# Без проверки стихотворения запускай установщик напрямую (раскомментируй, а строку выше удали):
+# exec --no-startup-id sudo -E calamares

@@ -1,13 +1,10 @@
-
 general {
     colors = true
     color_good = "#FFFF00"
-    color_degraded = "#FFFF00"
+    color_degraded = "#FFB86C"
     color_bad = "#FF5555"
 
-    interval = 3
-    separator = " | "
-    separator_block_width = 10
+    interval = 1
 }
 
 order += "disk /"
@@ -20,7 +17,7 @@ disk "/" {
 }
 
 load {
-    format = "CPU %1min"
+    format = "LOAD %1min"
 }
 
 memory {
